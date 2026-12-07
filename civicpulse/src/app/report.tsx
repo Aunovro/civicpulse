@@ -19,23 +19,27 @@ export default function ReportsScreen() {
   const [votes, setVotes] = useState(0);
   const [search, setSearch] = useState('');
 
+  //creates a search for the reports that you are looking up in lower case 
   const filteredReports = reports.filter((report: any) =>
     report.title.toLowerCase().includes(search.toLowerCase())
   );
-
+  //creates a title date and description variable based on report context function which displays the report we have submit iut
   function submitReport() {
     if (title.trim() === '' || description.trim() === '') {
       return;
     }
 
+    //convert to readable date format 
     const date = new Date().toLocaleDateString();
 
+    //adds report and description add report function 
     addReport(title, description, date);
 
     setTitle('');
     setDescription('');
   }
 
+  //react syntax to create a look for this page 
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView>
@@ -102,7 +106,7 @@ export default function ReportsScreen() {
                   ? 'RESOLVED'
                   : 'NOT RESOLVED'}
               </Text>
-
+              {/*  creates text and button that makes resolved function*/}
               <Button
                 title={
                   report.resolved
@@ -111,7 +115,7 @@ export default function ReportsScreen() {
                 }
                 onPress={() => toggleResolved(report.id)}
               />
-
+              {/* creates button that makes upvote */}
               <Button
                 title={`👍 Upvote (${votes})`}
                 onPress={() => setVotes(votes + 1)}
@@ -124,6 +128,7 @@ export default function ReportsScreen() {
   );
 }
 
+//creates style sheet which creates styles
 const styles = StyleSheet.create({
   container: {
     flex: 1,

@@ -1,9 +1,15 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
+//makes the website interactive
+import * as Device from 'expo-device';
+//creates platform and styling aesthic for website
+import { Platform, StyleSheet } from 'react-native';
+//creates proper dimensions for the website
+import { SafeAreaView } from 'react-native-safe-area-context';
+//makes animated icon for website
 import { AnimatedIcon } from '@/components/animated-icon';
+//not sure icl
 import { HintRow } from '@/components/hint-row';
+//creates special text
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
@@ -15,6 +21,8 @@ import { useRouter } from 'expo-router';
 
 //npm run start 
 //press W in the terminal
+
+//
 function getDevMenuHint() {
   if (Platform.OS === 'web') {
     return <ThemedText type="small">use browser devtools</ThemedText>;
@@ -33,13 +41,14 @@ function getDevMenuHint() {
     </ThemedText>
   );
 }
-
+//
 export default function HomeScreen() {
   const router = useRouter();
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <ThemedView style={styles.heroSection}>
+          {/* here s where we added in the civics pulse png, we swapped it out inside the animated-icon component*/}
           <AnimatedIcon />
           <ThemedText type="title" style={styles.title}>
             Welcome to&nbsp;CIVIC PULSE
@@ -47,9 +56,11 @@ export default function HomeScreen() {
         </ThemedView>
 
        <ThemedView>
+        {/* it makes the text's theme */}
       <ThemedText>
         call 911 if emergency
       </ThemedText>
+      {/* creates report button and goes to the report page */}
       <Button
         title="Report an Issue"
         onPress={() => router.push('/report')}
